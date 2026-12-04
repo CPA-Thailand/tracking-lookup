@@ -461,46 +461,52 @@
 
 <!-- Page title band -->
 <div class="page-band">
-  <h1>ตรวจสอบเลข EMS Tracking</h1>
-  <p class="subtitle">กรอกข้อมูลเพื่อค้นหาเลข Tracking สำหรับติดตามผลสอบ TOEIC®</p>
-
+  <h1>
+    ตรวจสอบเลข EMS Tracking
+    <br /><span style="font-size:0.62em;font-weight:500;opacity:0.9;">EMS Tracking Number Check</span>
+  </h1>
+  <p class="subtitle">
+    กรอกข้อมูลเพื่อค้นหาเลข Tracking สำหรับติดตามผลสอบ TOEIC®<br />
+    Enter your details to find the tracking number for your TOEIC® score report
+  </p>
 </div>
 
 <!-- Main -->
 <div class="main">
   <div class="card">
-    <div class="card-title">ข้อมูลผู้สอบ</div>
+    <div class="card-title">ข้อมูลผู้สอบ / Test Taker Information</div>
 
     <div class="field">
-      <label>Nationality <span class="req">*</span></label>
+      <label>สัญชาติ / Nationality <span class="req">*</span></label>
       <div class="type-toggle">
         <button type="button" class="type-btn active" id="btn-thai" onclick="setDocType('thai')">
-          ผู้สอบสัญชาติไทย
+          ผู้สอบสัญชาติไทย / Thai
         </button>
         <button type="button" class="type-btn" id="btn-foreign" onclick="setDocType('foreign')">
-          Foreigner
+          ชาวต่างชาติ / Foreigner
         </button>
       </div>
     </div>
 
     <div class="field">
-      <label for="id-card" id="id-card-label">เลขบัตรประชาชน <span class="req">*</span><span class="hint-inline" id="id-card-hint">13 หลัก ไม่ต้องใส่ขีด</span></label>
+      <label for="id-card" id="id-card-label">เลขบัตรประชาชน / ID Card Number <span class="req">*</span><span class="hint-inline" id="id-card-hint">13 หลัก ไม่ต้องใส่ขีด / 13 digits, no dashes</span></label>
       <input type="text" id="id-card" placeholder="x-xxxx-xxxxx-xx-x" maxlength="13" inputmode="numeric" />
     </div>
 
     <div class="field">
-      <label for="full-name">Name <span class="req">*</span></label>
-      <input type="text" id="full-name" placeholder="Full Name Same as Passport / ID" />
+      <label for="full-name">ชื่อ-นามสกุล (ภาษาอังกฤษ) / Full Name (English) <span class="req">*</span></label>
+      <input type="text" id="full-name" placeholder="FIRSTNAME LASTNAME" />
+      <div class="field-hint">ตรงกับบัตรประชาชน/หนังสือเดินทาง / Same as your ID or passport</div>
     </div>
 
     <div class="field">
-      <label for="exam-date">Test Date <span class="req">*</span></label>
+      <label for="exam-date">วันที่สอบ / Test Date <span class="req">*</span></label>
       <input type="date" id="exam-date" />
     </div>
 
     <div class="btn-wrap">
       <button class="btn-search" id="btn-search" onclick="handleSearch()">
-        Find EMS Tracking Number
+        ค้นหาเลข EMS Tracking / Find EMS Tracking Number
         <span class="spinner"></span>
       </button>
     </div>
@@ -509,123 +515,140 @@
 
     <div class="divider"></div>
 
-    <!-- ✏️ แก้ข้อความหมายเหตุตรงนี้ได้เลย -->
     <div class="notice-banner" style="max-width:100%;margin-bottom:18px;">
       <div class="notice-banner-head">
         <span>หมายเหตุ / Notice</span>
       </div>
       <div class="notice-banner-body">
         <p>
-          สามารถตรวจสอบเลข Tracking ได้ 1 วันหลังจากวันที่ผลถูกส่งออก<br />
+          กรณีที่ค้นหาในวันที่ผลคะแนนออก เลข Tracking จะขึ้นในระบบไปรษณีย์หลัง 20.00 น. ของวันนั้น สามารถตรวจสอบเลข Tracking ได้ 1 วันหลังจากวันที่ผลถูกส่งออก<br />
           และตรวจสอบได้ภายใน 90 วันทำการ นับจากวันที่สอบ
+        </p>
+        <p style="margin-top:10px;">
+          If you search on the day scores are released, the tracking number will appear in the Thailand Post system after 8:00 PM (20:00) that day. Tracking numbers can be checked 1 day after the dispatch date, and within 90 working days from the test date.
         </p>
       </div>
     </div>
 
     <div class="contact-note">
       หากไม่พบข้อมูล กรุณาติดต่อ CPA Call Center<br />
-      โทร. <a href="tel:022607061">02-260-7061</a> ต่อ 101 &nbsp;|&nbsp;
-      อีเมล <a href="mailto:clientservices@cpathailand.co.th">clientservices@cpathailand.co.th</a>
+      If no record is found, please contact CPA Call Center<br />
+      โทร / Tel. <a href="tel:022607061">02-260-7061</a> ต่อ / ext. 101 &nbsp;|&nbsp;
+      อีเมล / Email <a href="mailto:clientservices@cpathailand.co.th">clientservices@cpathailand.co.th</a>
     </div>
   </div>
 </div>
-
-<!-- Footer -->
-<footer>
-  <div class="footer-copy">
-    © 2026 Center for Professional Assessment (Thailand). All rights reserved.<br />
-    ETS, TOEIC are registered trademarks of ETS, used under license in Thailand.
-  </div>
 </footer>
 
-<div class="toast" id="toast">Copy ✓</div>
+<div class="toast" id="toast">คัดลอกแล้ว / Copied ✓</div>
 
 <script>
-  const GAS_URL = 'https://script.google.com/macros/s/AKfycbwczv188mMRmRRiWoESjwB3wguES7xKs63ejrvLMYbrwxjhuuI_NHa98a5E8wpXFvY/exec';
+  const GAS_URL = 'https://script.google.com/macros/s/AKfycbwfE1twAlvyJd_KDWQxZf5GWrWgV0N4Fzg61TlIhaBNYEmm2HLHlDOZxX3qzetywyU/exec';
+
+  const TXT_SEARCH  = 'ค้นหาเลข EMS Tracking / Find EMS Tracking Number';
+  const TXT_LOADING = 'กำลังค้นหา... / Searching...';
+
+  const ID_TEXT = {
+    thai: {
+      label: 'เลขบัตรประชาชน / ID Card Number ',
+      hint: '13 หลัก ไม่ต้องใส่ขีด / 13 digits, no dashes',
+      placeholder: 'x-xxxx-xxxxx-xx-x',
+      maxLength: 13,
+      inputMode: 'numeric'
+    },
+    foreign: {
+      label: 'หมายเลขหนังสือเดินทาง / Passport Number ',
+      hint: 'เฉพาะตัวเลข ไม่ต้องใส่ตัวอักษร / Numbers only, omit any letters',
+      placeholder: 'PASSPORT NUMBER',
+      maxLength: 20,
+      inputMode: 'numeric'
+    }
+  };
 
   let currentDocType = 'thai';
-
-function setDocType(type) {
-  currentDocType = type;
-
-  document.getElementById('btn-thai').classList.toggle('active', type === 'thai');
-  document.getElementById('btn-foreign').classList.toggle('active', type === 'foreign');
-
-  const idInput = document.getElementById('id-card');
-  const label   = document.getElementById('id-card-label');
-  const hint    = document.getElementById('id-card-hint');
-
-  idInput.value = '';
-  idInput.classList.remove('error');
-
-  if (type === 'foreign') {
-    label.childNodes[0].textContent = 'Passport Number ';
-    hint.textContent = 'Only Number';
-    idInput.placeholder = 'PASSPORT NUMBER';
-    idInput.maxLength = 20;
-    idInput.inputMode = 'text';
-  } else {
-    label.childNodes[0].textContent = 'เลขบัตรประชาชน ';
-    hint.textContent = '13 หลัก ไม่ต้องใส่ขีด';
-    idInput.placeholder = 'x-xxxx-xxxxx-xx-x';
-    idInput.maxLength = 13;
-    idInput.inputMode = 'numeric';
-  }
-}
   let _btn, _resultEl;
 
+  function setDocType(type) {
+    currentDocType = type;
+
+    document.getElementById('btn-thai').classList.toggle('active', type === 'thai');
+    document.getElementById('btn-foreign').classList.toggle('active', type === 'foreign');
+
+    const idInput = document.getElementById('id-card');
+    const t = ID_TEXT[type];
+
+    idInput.value = '';
+    idInput.classList.remove('error');
+
+    document.getElementById('id-card-label').childNodes[0].textContent = t.label;
+    document.getElementById('id-card-hint').textContent = t.hint;
+    idInput.placeholder = t.placeholder;
+    idInput.maxLength   = t.maxLength;
+    idInput.inputMode   = t.inputMode;
+  }
+
+  function resetButton() {
+    _btn.disabled = false;
+    _btn.classList.remove('loading');
+    _btn.childNodes[0].textContent = TXT_SEARCH;
+  }
+
+  function showError(html) {
+    _resultEl.style.display = 'block';
+    _resultEl.innerHTML = `<div class="result-error"><p>${html}</p></div>`;
+  }
+
   function handleSearch() {
-    const idInput    = document.getElementById('id-card');
+    const idInput       = document.getElementById('id-card');
     const fullNameInput = document.getElementById('full-name');
-    const dateInput  = document.getElementById('exam-date');
+    const dateInput     = document.getElementById('exam-date');
     _btn      = document.getElementById('btn-search');
     _resultEl = document.getElementById('result');
+    if (_btn.disabled) return;
 
     [idInput, fullNameInput, dateInput].forEach(el => el.classList.remove('error'));
     _resultEl.style.display = 'none';
 
-    const idVal     = idInput.value.trim().replace(/[-\s]/g, '');
+    const idVal    = idInput.value.trim().replace(/[-\s]/g, '');
     const fullName = fullNameInput.value.trim().toUpperCase();
-    const dateVal   = dateInput.value;
+    const dateVal  = dateInput.value;
 
     let hasError = false;
-    const idPattern = currentDocType === 'thai' ? /^\d{13}$/ : /^[A-Z0-9]{5,20}$/;
-    if (!idPattern.test(idVal)) { idInput.classList.add('error'); hasError = true; }
-    if (fullName.length < 3) { fullNameInput.classList.add('error'); hasError = true; }
-    if (!dateVal)                  { dateInput.classList.add('error');  hasError = true; }
+    const idPattern = currentDocType === 'thai' ? /^\d{13}$/ : /^\d{5,20}$/;
+    if (!idPattern.test(idVal)) { idInput.classList.add('error');       hasError = true; }
+    if (fullName.length < 3)    { fullNameInput.classList.add('error'); hasError = true; }
+    if (!dateVal)               { dateInput.classList.add('error');     hasError = true; }
     if (hasError) return;
 
     _btn.disabled = true;
     _btn.classList.add('loading');
-    _btn.childNodes[0].textContent = 'กำลังค้นหา...';
+    _btn.childNodes[0].textContent = TXT_LOADING;
 
     // JSONP — ข้าม CORS ได้เลย
     const cbName = 'gasCallback_' + Date.now();
     const params = new URLSearchParams({
-    id_card: idVal, full_name: fullName,
-    exam_date: dateVal, callback: cbName
+      id_card: idVal, full_name: fullName,
+      exam_date: dateVal, callback: cbName
     });
 
     window[cbName] = function(data) {
-      // cleanup
       delete window[cbName];
       document.getElementById('jsonp-script')?.remove();
 
-      _resultEl.style.display = 'block';
-
       if (data.status === 'found') {
         const dispatchText = data.dispatch_date && data.dispatch_date !== '-'
-          ? formatDate(data.dispatch_date) : 'รอดำเนินการ';
+          ? formatDate(data.dispatch_date) : 'รอดำเนินการ / Pending';
+        _resultEl.style.display = 'block';
         _resultEl.innerHTML = `
           <div class="result-success">
             <div class="result-tag">✓</div>
             <div class="result-grid">
               <div class="result-item">
-                <div class="item-label">Tracking Number</div>
+                <div class="item-label">หมายเลข Tracking / Tracking Number</div>
                 <div class="tracking-val">${data.tracking}</div>
               </div>
               <div class="result-item">
-                <div class="item-label">Sent Date</div>
+                <div class="item-label">วันที่ส่งออก / Sent Date</div>
                 <div class="dispatch-val">${dispatchText}</div>
               </div>
             </div>
@@ -633,24 +656,20 @@ function setDocType(type) {
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                 <rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
               </svg>
-              Copy Tracking Number
+              คัดลอก / Copy Tracking Number
             </button>
             <a href="https://track.thailandpost.co.th/?trackNumber=${data.tracking}" target="_blank" class="copy-btn" style="text-decoration:none;margin-left:8px;">
-            🌐 Thailand Post / ไปรษณีย์
+              🌐 ไปรษณีย์ไทย / Thailand Post
             </a>
           </div>`;
       } else if (data.status === 'not_found') {
-        _resultEl.innerHTML = `
-          <div class="result-error">
-            <p>⚠️ <strong>ไม่พบข้อมูล</strong> — กรุณาตรวจสอบ <strong>เลขบัตรประชาชน</strong>, <strong>ชื่อ-นามสกุล</strong> และ <strong>วันที่สอบ</strong> อีกครั้ง</p>
-          </div>`;
+        showError(`⚠️ <strong>ไม่พบข้อมูล / No record found</strong><br />
+          กรุณาตรวจสอบเลขบัตรประชาชน/หนังสือเดินทาง ชื่อ-นามสกุล และวันที่สอบ อีกครั้ง<br />
+          Please check your ID/passport number, full name and test date.`);
       } else {
-        _resultEl.innerHTML = `<div class="result-error"><p>⚠️ เกิดข้อผิดพลาด: ${data.message || 'กรุณาลองใหม่'}</p></div>`;
+        showError(`⚠️ เกิดข้อผิดพลาด / Error: ${data.message || 'กรุณาลองใหม่ / Please try again'}`);
       }
-
-      _btn.disabled = false;
-      _btn.classList.remove('loading');
-      _btn.childNodes[0].textContent = 'ค้นหาเลข EMS Tracking';
+      resetButton();
     };
 
     // timeout กรณี GAS ไม่ตอบกลับ
@@ -658,21 +677,26 @@ function setDocType(type) {
       if (window[cbName]) {
         delete window[cbName];
         document.getElementById('jsonp-script')?.remove();
-        _resultEl.style.display = 'block';
-        _resultEl.innerHTML = `<div class="result-error"><p>⚠️ หมดเวลาเชื่อมต่อ กรุณาลองใหม่อีกครั้ง</p></div>`;
-        _btn.disabled = false;
-        _btn.classList.remove('loading');
-        _btn.childNodes[0].textContent = 'ค้นหาเลข EMS Tracking';
+        showError('⚠️ หมดเวลาเชื่อมต่อ กรุณาลองใหม่อีกครั้ง<br />Connection timed out. Please try again.');
+        resetButton();
       }
-    }, 10000);
+    }, 30000);
 
     const script = document.createElement('script');
     script.id  = 'jsonp-script';
     script.src = `${GAS_URL}?${params}`;
+    script.onerror = () => {
+      if (window[cbName]) {
+        delete window[cbName];
+        script.remove();
+        showError('⚠️ เชื่อมต่อระบบไม่สำเร็จ กรุณาลองใหม่อีกครั้ง<br />Unable to connect. Please try again.');
+        resetButton();
+      }
+    };
     document.body.appendChild(script);
   }
 
-   function formatDate(dateStr) {
+  function formatDate(dateStr) {
     const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
     const [y, m, d] = dateStr.split('-');
     return `${months[parseInt(m)-1]} ${parseInt(d)}, ${parseInt(y)}`;
@@ -689,19 +713,16 @@ function setDocType(type) {
   document.addEventListener('keydown', e => { if (e.key === 'Enter') handleSearch(); });
 
   document.getElementById('id-card').addEventListener('input', function() {
-  if (currentDocType === 'thai') {
-    this.value = this.value.replace(/\D/g, '').slice(0, 13);
-  } else {
-    this.value = this.value.replace(/[^A-Za-z0-9]/g, '').toUpperCase().slice(0, 20);
-  }
-  this.classList.remove('error');
- });
-  ['full-name'].forEach(id => {
-    document.getElementById(id).addEventListener('input', function() {
-      this.value = this.value.toUpperCase();
-      this.classList.remove('error');
-    });
+    const max = currentDocType === 'thai' ? 13 : 20;
+    this.value = this.value.replace(/\D/g, '').slice(0, max);
+    this.classList.remove('error');
   });
+
+  document.getElementById('full-name').addEventListener('input', function() {
+    this.value = this.value.toUpperCase();
+    this.classList.remove('error');
+  });
+
   document.getElementById('exam-date').addEventListener('change', function() {
     this.classList.remove('error');
   });
